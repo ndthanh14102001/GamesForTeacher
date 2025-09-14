@@ -1,10 +1,13 @@
+import { RestBindings } from '@loopback/rest';
 import {ApplicationConfig, BackendApplication} from './application';
 
 export * from './application';
 
 export async function main(options: ApplicationConfig = {}) {
   const app = new BackendApplication(options);
-  await app.boot();
+  app.bind(RestBindings.HOST).to('0.0.0.0'); // allow all network interfaces
+
+  await app.boot(); 
   await app.start();
 
   const url = app.restServer.url;

@@ -11,6 +11,9 @@
   "engines": {
     "node": "20 || 22 || 24"
   },
+  "prisma": {
+    "schema": "src/prisma/schema.prisma"
+  },
   "scripts": {
     "build": "tsc",
     "build:watch": "tsc --watch",
@@ -21,7 +24,8 @@
     "start": "node -r source-map-support/register .",
     "prepare": "npm run build",
     "rebuild": "npm run clean && npm run build",
-    "start:watch": "nodemon --watch src --ext ts --exec \"npm run build && node .\""
+    "start:watch": "nodemon --watch src --ext ts --exec \"npm run build && node .\"" ,
+    "prisma:migrate": "prisma migrate dev"
   },
   "repository": {
     "type": "git"
@@ -37,10 +41,14 @@
   "dependencies": {
     "@loopback/boot": "^8.0.4",
     "@loopback/core": "^7.0.3",
+    "@loopback/repository": "^8.0.4",
     "@loopback/rest": "^15.0.4",
     "@loopback/rest-explorer": "^8.0.4",
     "@prisma/client": "^6.16.1",
+    "loopback-connector-sqlite3": "^3.0.0",
     "prisma": "^6.16.1",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7",
     "tslib": "^2.0.0"
   },
   "devDependencies": {
