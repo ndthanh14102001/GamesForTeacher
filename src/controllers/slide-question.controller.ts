@@ -61,7 +61,7 @@ export class SlideQuestionController {
           schema: getModelSchemaRef(Question, {
             title: 'NewQuestionInSlide',
             exclude: ['id'],
-            optional: ['slideId']
+            optional: ['slide_id']
           }),
         },
       },

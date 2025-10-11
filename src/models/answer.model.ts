@@ -18,19 +18,19 @@ export class Answer extends Entity  {
     type: 'boolean',
     default: false,
   })
-  isCorrect?: boolean;
+  is_correct?: boolean;
 
   @property({
     type: 'date',
     generated: true,
     defaultFn: 'now',
   })
-  createdAt: string;
+  created_at: string;
 
   @property({
     type: 'string',
   })
-  questionId?: string;
+  question_id?: string;
 
   constructor(data?: Partial<Answer>) {
     super(data);

@@ -9,15 +9,12 @@ import {RepositoryMixin} from '@loopback/repository';
 import {ServiceMixin} from '@loopback/service-proxy';
 import path from 'path';
 import {MySequence} from './sequence'; 
-import { UserRepository } from './repositories/user.repository';
-import {corsMiddleware} from './middleware/cors.middleware';
 export {ApplicationConfig};
 
 export class BackendApplication extends BootMixin(  ServiceMixin(RepositoryMixin(RestApplication))) {
   constructor(options: ApplicationConfig = {}) {
     super(options);
 
-    this.middleware(corsMiddleware);
     // Set up the custom sequence
     this.sequence(MySequence);
 
@@ -42,6 +39,5 @@ export class BackendApplication extends BootMixin(  ServiceMixin(RepositoryMixin
     };
 
        
-    this.repository(UserRepository);
   }
 }

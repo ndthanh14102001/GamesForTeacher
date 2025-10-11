@@ -22,14 +22,19 @@ export class Slide extends Entity {
   position: number;
 
   @property({
-    type: 'date', 
+    type: 'date',
     generated: true,
     defaultFn: 'now',
   })
-  createdAt: string;
+  created_at: string;
 
-  @hasMany(() => Question, {keyTo: 'slideId'})
+  @hasMany(() => Question, {keyTo: 'slide_id'})
   questions?: Question[];
+
+  @property({
+    type: 'string',
+  })
+  project_id?: string;
   // Define well-known properties here
 
   // Indexer property to allow additional data

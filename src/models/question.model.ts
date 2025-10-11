@@ -20,12 +20,12 @@ export class Question extends Entity {
     generated: true,
     defaultFn: 'now',
   })
-  createdAt: string;
+  created_at: string;
 
   @property({
     type: 'string',
   })
-  slideId?: string;
+  slide_id?: string;
 
   @hasMany(() => Answer)
   answers: Answer[];

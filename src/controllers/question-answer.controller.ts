@@ -61,7 +61,7 @@ export class QuestionAnswerController {
           schema: getModelSchemaRef(Answer, {
             title: 'NewAnswerInQuestion',
             exclude: ['id'],
-            optional: ['questionId']
+            optional: ['question_id']
           }),
         },
       },
